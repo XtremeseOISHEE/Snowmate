@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#f1f2ec"/><meta name="description" content="Build a snowman with your favorite person."/><title>SnowMates — A little winter magic</title>
+  <style>.snowman svg{width:100%;height:100%;overflow:visible;display:block}</style>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+    .builder-layout{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(270px,1.2fr);gap:22px;align-items:start}.builder-preview{position:sticky;top:0;min-height:440px;background:radial-gradient(ellipse,#e9eee6,#f7f8f2 72%);display:grid;place-items:center;overflow:hidden}.builder-preview .snowman{transform:scale(.78);transform-origin:center}.builder-preview .ground{bottom:4px}.builder-preview:after{content:'YOUR SNOWMATE';position:absolute;bottom:12px;font-size:8px;letter-spacing:.18em;color:#89948a}.builder-panel{max-height:calc(100vh - 174px);overflow-y:auto;padding:0 6px 18px 0;scrollbar-color:#bcc9ba transparent;scrollbar-width:thin}.modal{width:min(900px,calc(100vw - 44px));max-height:calc(100vh - 130px);overflow:hidden}.accessory-group{padding-bottom:5px}.group-title{margin:18px 0 8px}.options{grid-template-columns:repeat(3,minmax(0,1fr))}.option{min-height:55px}.builder-actions{position:sticky;bottom:0;background:#f8f8f3;padding:10px 0 2px;z-index:2}.builder-actions #save-status{display:block;flex-basis:100%;margin-top:7px;font-size:11px;color:#52685b}.builder-actions .share-button{padding:12px 16px;border:1px solid #819286;background:transparent;color:#263d32;cursor:pointer}body.night .builder-actions .share-button{color:#e6e9ef;border-color:#74849a}.arms{position:absolute;z-index:2;bottom:136px;left:50%;width:250px;height:95px;transform:translateX(-50%);pointer-events:none}.branch{position:absolute;top:25px;width:86px;height:10px;border-radius:8px;background:linear-gradient(#98704f,#68452f);box-shadow:inset 0 2px 2px #d1ac7c}.branch.left{left:-6px;transform:rotate(-18deg)}.branch.right{right:-6px;transform:rotate(18deg)}.branch:before,.branch:after{content:'';position:absolute;width:35px;height:7px;border-radius:6px;background:#795334;top:-13px}.branch.left:before{left:15px;transform:rotate(-38deg)}.branch.left:after{left:44px;transform:rotate(28deg)}.branch.right:before{right:15px;transform:rotate(38deg)}.branch.right:after{right:44px;transform:rotate(-28deg)}.arm-disabled .arms{display:none}.no-hat .hat-top,.no-hat .hat-brim{display:none}.no-scarf .scarf,.no-scarf .tail{display:none}.no-nose .nose{display:none}.berry-nose .nose,.gold-nose .nose{clip-path:none;transform:none;left:143px;bottom:316px;width:16px;height:16px;border-radius:50%}.berry-nose .nose{background:#a94f5a}.gold-nose .nose{background:#c49b55}.hat-pom .hat-top:after{content:'●';position:absolute;top:-18px;left:39px;color:#eee8d9;font-size:23px}.hat-santa .hat-top,.hat-santa .hat-brim{background:#a74e4d}.hat-beret .hat-top{height:35px;width:115px;left:92px;bottom:405px;border-radius:70% 70% 20% 20%;transform:rotate(-12deg)}.hat-beret .hat-brim{display:none}.hat-earmuffs .hat-top{display:none}.hat-earmuffs:before{content:'';position:absolute;z-index:3;left:91px;bottom:306px;width:118px;height:44px;border:8px solid var(--accent);border-top-left-radius:60px;border-top-right-radius:60px;border-bottom:0}.hat-crown .hat-top{height:18px;bottom:385px;border-radius:0;background:linear-gradient(90deg,#d2aa59,#eed98e)}.hat-crown .hat-top:after{content:'✦ ✦ ✦';position:absolute;top:-14px;left:7px;color:#a9823e;font-size:17px;white-space:nowrap}.hat-antlers .hat-top,.hat-antlers .hat-brim{display:none}.hat-antlers:before{content:'🦌';position:absolute;z-index:4;left:119px;bottom:376px;font-size:45px}.hat-santa .hat-top:after{content:'●';position:absolute;top:-7px;right:-13px;color:#f5eee1;font-size:22px}.scarf-rose .scarf,.scarf-rose .tail{border-color:#c78780;background:#c78780}.scarf-berry .scarf,.scarf-berry .tail{border-color:#9b5360;background:#9b5360}.scarf-sky .scarf,.scarf-sky .tail{border-color:#8daab4;background:#8daab4}.scarf-gold .scarf,.scarf-gold .tail{border-color:#c49b55;background:#c49b55}.ornament{position:absolute;z-index:4;left:50%;bottom:154px;transform:translateX(-50%);font-size:22px;pointer-events:none}.lights-on .middle:after{content:'• • • • •';position:absolute;left:21px;top:25px;color:#c49955;font-size:17px;letter-spacing:5px;white-space:nowrap}.lights-on .bottom:after{content:'• • • • • •';position:absolute;left:32px;top:51px;color:#b56d73;font-size:15px;letter-spacing:7px;white-space:nowrap}.button-wood .button{background:#9a704c}.button-gold .button{background:#c69c50;border-radius:2px;transform:rotate(45deg)}.button-red .button{background:#b4514f}.button-pearl .button{background:#f4eee0}.button-heart .button{background:#c77e87}.face-blush .head:after{content:'';position:absolute;left:10px;top:55px;width:18px;height:10px;border-radius:50%;background:#e4a09a;box-shadow:70px 0 #e4a09a}.face-freckles .head:after{content:'· · ·';position:absolute;left:27px;top:55px;color:#ce8d78;font-size:17px;letter-spacing:3px}.face-wink .e2{height:4px;transform:rotate(-12deg)}.decoration:after{content:attr(data-decoration);position:absolute}.tiny-label{display:none}
+    @media(max-width:760px){.modal{top:74px;bottom:8px;left:8px;right:8px;width:auto;max-height:none;padding:15px}.builder-layout{grid-template-columns:minmax(125px,.72fr) minmax(170px,1.28fr);gap:10px}.builder-preview{min-height:310px;position:sticky;top:0}.builder-preview .snowman{transform:scale(.48)}.builder-panel{max-height:calc(100vh - 125px)}.options{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.option{min-height:50px;font-size:9px}.option .emoji{font-size:17px}.modal h2{font-size:25px}.modal p{font-size:10px}.mode-tabs button{padding:8px 4px;font-size:10px}.builder-preview .arms{transform:translateX(-50%) scale(.62)}.builder-preview .ground{width:220px}.builder-actions .save{margin-top:5px}}@media(max-width:430px){.builder-layout{grid-template-columns:112px minmax(0,1fr);gap:8px}.builder-preview{min-height:270px}.builder-preview .snowman{transform:scale(.4)}.options{grid-template-columns:repeat(2,minmax(0,1fr))}.builder-preview .arms{transform:translateX(-50%) scale(.52)}}
+  </style>
+  <style>
+    .modal{display:none;flex-direction:column;height:calc(100dvh - 104px);max-height:none;overflow:hidden}
+    .modal.open{display:flex}
+    .modal>.close{position:absolute;top:12px;right:14px;z-index:4}
+    .builder-layout{height:auto;flex:1;min-height:0;overflow:hidden}
+    .builder-panel{height:100%;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.builder-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    @media(max-width:760px){.modal{top:74px;bottom:8px;height:auto}.builder-layout{height:auto;flex:1;min-height:0}.builder-preview{position:sticky;top:0}.builder-panel{height:100%;max-height:none}}
+  </style>
+  <style>
+    body{margin:0;background:#f1f2ec;color:#26362e;font-family:'DM Sans',Arial,sans-serif}.page{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 72% 48%,#e7ebe3,#f1f2ec 54%)}header{height:84px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26352e18}.brand{font:italic 32px 'Playfair Display',Georgia,serif;letter-spacing:-1.2px}.right{display:flex;align-items:center;gap:30px;color:#758078;font-size:12px}.link{border:0;border-bottom:1px solid #53645a;background:none;padding:8px 0;font:13px 'DM Sans',Arial;color:#26362e;cursor:pointer}.hero{width:min(1250px,86%);margin:auto;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;min-height:calc(100vh - 141px);gap:10px;padding:25px 0}.copy{z-index:1}.eyebrow{font-size:9px;letter-spacing:.19em;font-weight:600;color:#718078}.copy h1{font:400 clamp(55px,6vw,83px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-2px;margin:25px 0 19px}.copy h1 i{color:#788c7d}.copy p{font-size:14px;line-height:1.85;color:#758078;margin:0 0 28px}.actions{display:flex;gap:11px}.actions button{height:49px;padding:0 17px;display:flex;align-items:center;gap:10px;font:12px 'DM Sans',Arial;cursor:pointer}.primary{background:#263d32;color:#f8f7f1;border:1px solid #263d32}.secondary{background:transparent;border:1px solid #bcc3ba;color:#45564b}.note{margin-top:25px;color:#858f86;font-size:11px}.art{height:min(680px,74vh);min-height:500px;position:relative;display:grid;place-items:center}.halo{position:absolute;inset:9% 3%;border-radius:50%;background:radial-gradient(ellipse,#e4e9e1,transparent 70%)}.snowman{z-index:1;position:relative;width:300px;height:430px;filter:drop-shadow(0 30px 18px #80908238)}.ball{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 34% 25%,#fffefa 0,#fffefa 23%,#eff0e9 72%,#dadfd7 100%);box-shadow:inset -12px -14px 18px #bec7bc30}.bottom{width:210px;height:190px;bottom:10px}.middle{width:155px;height:145px;bottom:155px}.head{width:108px;height:105px;bottom:282px}.hat-top{position:absolute;bottom:372px;left:99px;width:102px;height:68px;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#43594e,#738879 42%,#4b6457)}.hat-brim{position:absolute;bottom:366px;left:91px;width:118px;height:13px;border-radius:8px;background:#40584b}.eye{position:absolute;z-index:2;bottom:329px;width:9px;height:9px;border-radius:50%;background:#303a37}.e1{left:128px}.e2{left:165px}.eyes{display:contents}.nose{position:absolute;z-index:4;left:145px;bottom:311px;width:38px;height:13px;border-radius:55% 45% 45% 55%;background:linear-gradient(90deg,#edaa68,#d77a3d 78%,#b45e30);transform:rotate(5deg);clip-path:polygon(0 0,100% 50%,0 100%)}.scarf{position:absolute;z-index:3;left:76px;bottom:245px;width:148px;height:38px;border-radius:50%;border:13px solid #718679;border-bottom-color:transparent;transform:rotate(4deg)}.tail{position:absolute;z-index:3;left:192px;bottom:203px;width:24px;height:70px;border-radius:3px 3px 14px 14px;background:#718679;transform:rotate(-8deg)}.button{position:absolute;z-index:3;left:145px;width:12px;height:12px;border-radius:50%;background:#4b554d}.b1{bottom:248px}.b2{bottom:214px}.b3{bottom:180px}.ground{position:absolute;bottom:2px;width:330px;height:45px;background:linear-gradient(#f9faf5,#dfe5db);border-radius:50%;box-shadow:0 10px 20px #89958b24}.caption{position:absolute;bottom:6%;left:13%;right:9%;display:flex;justify-content:space-between;color:#79847c;font-size:10px}footer{height:57px;padding:0 7%;border-top:1px solid #26352e18;display:flex;align-items:center;justify-content:space-between;color:#929991;font-size:10px}.modal{display:none;position:fixed;z-index:4;right:22px;top:80px;width:min(900px,calc(100vw - 44px));height:calc(100vh - 104px);overflow:hidden;padding:22px;background:#f8f8f3f5;border:1px solid #dce0d8;box-shadow:0 20px 60px #26352e1c;backdrop-filter:blur(10px)}.modal.open{display:block}.modal h2{font:30px 'Playfair Display',Georgia,serif;margin:8px 0}.modal p{font-size:12px;line-height:1.6;color:#788279}.close{float:right;border:0;background:none;font-size:26px;cursor:pointer}.mode-tabs{display:flex;gap:7px;margin:12px 0}.mode-tabs button{flex:1;padding:10px;border:1px solid #d2d8ce;background:transparent;color:#56665b;cursor:pointer}.mode-tabs button.active{background:#304b3c;color:white}.builder-layout{height:calc(100% - 144px);display:grid;grid-template-columns:minmax(220px,.8fr) minmax(260px,1.2fr);gap:18px}.builder-preview{position:relative;min-height:0;background:radial-gradient(ellipse,#e9eee6,#f7f8f2 72%);display:grid;place-items:center;overflow:hidden}.builder-preview .snowman{transform:scale(.72)}.builder-preview .ground{bottom:4px}.builder-panel{height:100%;overflow-y:auto;padding:0 7px 20px 0;scrollbar-width:thin;scrollbar-color:#bcc9ba transparent}.group-title{font-size:9px;letter-spacing:.15em;color:#748176;margin:18px 0 8px}.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.option{min-height:53px;border:1px solid #dfe3dc;background:#f5f6f0;color:#4a5b50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:10px 'DM Sans',Arial;cursor:pointer}.option .emoji{font-size:19px}.option.selected{border-color:#77917d;background:#e6eee5;box-shadow:inset 0 0 0 1px #77917d}.color-row{display:flex;gap:8px}.swatch{width:26px;height:26px;border:2px solid #f8f8f3;outline:1px solid #ccd2c9;border-radius:50%;cursor:pointer}.builder-actions{position:sticky;bottom:0;padding:10px 0;background:#f8f8f3}.save{padding:12px 16px;background:#263d32;border:0;color:white;cursor:pointer}.mode-info{padding:10px;background:#edf0e9;font-size:11px;color:#617067}.arms{position:absolute;z-index:2;bottom:136px;left:50%;width:250px;height:95px;transform:translateX(-50%);pointer-events:none}.branch{position:absolute;top:25px;width:86px;height:10px;border-radius:8px;background:linear-gradient(#98704f,#68452f)}.branch.left{left:-6px;transform:rotate(-18deg)}.branch.right{right:-6px;transform:rotate(18deg)}.branch:before,.branch:after{content:'';position:absolute;width:35px;height:7px;border-radius:6px;background:#795334;top:-13px}.branch.left:before{left:15px;transform:rotate(-38deg)}.branch.left:after{left:44px;transform:rotate(28deg)}.branch.right:before{right:15px;transform:rotate(38deg)}.branch.right:after{right:44px;transform:rotate(-28deg)}.arm-disabled .arms{display:none}.no-hat .hat-top,.no-hat .hat-brim{display:none}.no-scarf .scarf,.no-scarf .tail{display:none}.no-nose .nose{display:none}.berry-nose .nose,.gold-nose .nose{clip-path:none;transform:none;left:143px;bottom:316px;width:16px;height:16px;border-radius:50%}.berry-nose .nose{background:#a94f5a}.gold-nose .nose{background:#c49b55}.hat-pom .hat-top:after{content:'●';position:absolute;top:-18px;left:39px;color:#eee8d9;font-size:23px}.hat-santa .hat-top,.hat-santa .hat-brim{background:#a74e4d}.hat-beret .hat-top{height:35px;width:115px;left:92px;bottom:405px;border-radius:70% 70% 20% 20%;transform:rotate(-12deg)}.hat-beret .hat-brim{display:none}.hat-earmuffs .hat-top{display:none}.hat-earmuffs:before{content:'';position:absolute;z-index:3;left:91px;bottom:306px;width:118px;height:44px;border:8px solid var(--accent);border-top-left-radius:60px;border-top-right-radius:60px;border-bottom:0}.hat-crown .hat-top{height:18px;bottom:385px;border-radius:0;background:linear-gradient(90deg,#d2aa59,#eed98e)}.hat-crown .hat-top:after{content:'✦ ✦ ✦';position:absolute;top:-14px;left:7px;color:#a9823e;font-size:17px;white-space:nowrap}.hat-antlers .hat-top,.hat-antlers .hat-brim{display:none}.hat-antlers:before{content:'🦌';position:absolute;z-index:4;left:119px;bottom:376px;font-size:45px}.scarf-rose .scarf,.scarf-rose .tail{border-color:#c78780;background:#c78780}.scarf-berry .scarf,.scarf-berry .tail{border-color:#9b5360;background:#9b5360}.button-wood .button{background:#9a704c}.button-gold .button{background:#c69c50}.button-red .button{background:#b4514f}.face-blush .head:after{content:'';position:absolute;left:10px;top:55px;width:18px;height:10px;border-radius:50%;background:#e4a09a;box-shadow:70px 0 #e4a09a}.face-freckles .head:after{content:'· · ·';position:absolute;left:27px;top:55px;color:#ce8d78;font-size:17px;letter-spacing:3px}.ornament{position:absolute;z-index:4;left:50%;bottom:154px;transform:translateX(-50%);font-size:22px}.builder-preview .ornament{font-size:17px}.tiny-label{display:none}@media(max-width:760px){.hero{width:88%;grid-template-columns:1fr;grid-template-rows:auto minmax(330px,45vh);min-height:calc(100vh - 125px)}.copy h1{font-size:clamp(53px,11vw,72px);margin:17px 0 13px}.copy p{font-size:13px;margin-bottom:18px}.actions button{height:44px;padding:0 12px;font-size:11px}.art{height:100%;min-height:340px;margin-top:-22px}.snowman{transform:scale(.85)}.modal{top:72px;bottom:8px;left:8px;right:8px;width:auto;height:auto;padding:13px}.builder-layout{height:calc(100% - 150px);grid-template-columns:minmax(112px,.7fr) minmax(165px,1.3fr);gap:8px}.builder-preview .snowman{transform:scale(.4)}.builder-preview{min-height:250px}.options{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.option{min-height:47px;font-size:9px}.option .emoji{font-size:17px}.modal h2{font-size:24px}.modal p{font-size:10px}.mode-tabs button{padding:7px;font-size:10px}.builder-preview .arms{transform:translateX(-50%) scale(.5)}footer{padding:0 6%;font-size:9px}}@media(max-width:390px){.actions{gap:7px}.actions button{padding:0 9px}.builder-layout{grid-template-columns:100px minmax(0,1fr)}.builder-preview .snowman{transform:scale(.34)}.builder-preview .arms{transform:translateX(-50%) scale(.42)}}
+  </style>
+<style>
+:root{--sky1:#cfe4f0;--sky2:#f6f3ea;--far:#d3e1e4;--mid:#e6eeea;--near:#fbfcf8;--tree:#7f9c8b;--orb:#f7d57a;--glow:#8b7765;--star:0}
+body.night{--sky1:#101b36;--sky2:#34466b;--far:#35486a;--mid:#566b8c;--near:#aab9d0;--tree:#1f3a43;--orb:#f4f0d8;--glow:#ffc969;--star:1;background:#111a2b;color:#e8edf5}
+.scenery{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:18px}
+.halo{display:none}.caption{z-index:2;color:#44554c}
+  #room-status input{max-width:100%}#room-status button{font:12px Arial,sans-serif}#mode-toggle,#sound-toggle{position:static;z-index:9;padding:8px 11px;border-radius:24px;border:1px solid #8a9a9255;background:transparent;color:inherit;cursor:pointer;font:12px DM Sans,Arial,sans-serif;white-space:nowrap}
+body.night .page{background:#111a2b}
+body.night .modal,body.night .builder-actions{background:#18233a;border-color:#31405e}
+body.night .option,body.night .mode-info,body.night .mode-tabs button{background:#223150;color:#e8edf5;border-color:#3a4b6d}
+body.night .option.selected,body.night .mode-tabs button.active{background:#3d5a80;border-color:#a9c4ee}
+body.night :is(p,h1 i,.eyebrow,.group-title,.right,.note,footer,.link,.close,.secondary){color:#b9c6dc}
+body.night .link{border-color:#b9c6dc}
+body.night .builder-preview:after{color:#263d52}
+</style>
+<style>
+/* size the snowman to its box, on every screen */
+.art{display:flex;align-items:flex-end;justify-content:center;height:auto;min-height:0;margin-top:16px;padding:40px 0 38px}
+.art .snowman{width:min(300px,74%);height:auto;aspect-ratio:300/430;transform:none}
+.art .ground{bottom:30px;width:min(330px,86%)}
+.caption{bottom:8px}
+.builder-preview{display:flex;align-items:flex-end;justify-content:center;padding-bottom:30px}
+.builder-preview .snowman{width:94%;max-width:250px;height:auto;aspect-ratio:300/430;flex:none;transform:none}
+.builder-preview .ground{bottom:22px;left:4%;width:92%;height:30px}
+@media(max-width:760px){.hero{grid-template-rows:auto auto}.modal{bottom:64px}footer{height:auto;padding-top:12px;padding-bottom:70px;gap:12px}}
+</style>
+  <style>
+    .modal{display:none;flex-direction:column;height:calc(100dvh - 104px);max-height:none;overflow:hidden}
+    .modal.open{display:flex}
+    .modal>.close{position:absolute;top:12px;right:14px;z-index:4}
+    .builder-layout{height:auto;flex:1;min-height:0;overflow:hidden}
+    .builder-panel{height:100%;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.builder-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    @media(max-width:760px){body{overflow-x:hidden}header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:34px 22px;height:88px;min-height:88px;padding:10px 14px;position:relative;column-gap:8px;overflow:hidden}header .brand{grid-column:1;grid-row:1;font-size:25px;white-space:nowrap;align-self:end}header .right{display:contents}header .right>span:first-child{position:static;grid-column:1;grid-row:2;align-self:start;font-size:10px;line-height:1;white-space:nowrap}header #mode-toggle{grid-column:2;grid-row:1;align-self:end}header #sound-toggle{grid-column:2;grid-row:2;align-self:start}header .right .link{display:none}#mode-toggle,#sound-toggle{padding:6px 7px;font-size:10px}.modal{top:74px;bottom:8px;left:8px;right:8px;width:auto;max-width:none;height:auto;box-sizing:border-box}.builder-layout{height:auto;flex:1;min-height:0;min-width:0;max-width:100%}.builder-panel{height:100%;max-height:none;min-width:0}.mode-tabs button{min-width:0}.mode-info{max-width:100%;overflow-wrap:anywhere}#invite{max-width:100%;white-space:normal}.builder-actions{flex-wrap:wrap}.builder-actions #save-status{color:#e5ebe6;background:#263d32;padding:10px;line-height:1.5;border-radius:2px}.builder-actions #save-status a{display:inline-block;color:#fff;background:#42634e;padding:6px 9px;margin-top:5px;font-weight:600}}
+  </style><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+.names{display:grid;gap:8px;margin:14px 0}.names label{font-size:12px;display:grid;gap:4px}
+.names input{padding:10px;border:1px solid #aab7ac;border-radius:10px;font-size:16px;min-width:0;background:#fff;color:#25352e}
+.invite{background:#fffdf8;color:#26362e;border:1px solid #d8d2c0;border-radius:18px;padding:16px;text-align:center}
+.invite b{font:600 24px 'Dancing Script',cursive}.invite small{display:block;margin:6px 0 12px;word-break:break-all;opacity:.6}
+.pill{display:inline-block;margin:4px;padding:10px 16px;border-radius:30px;border:1px solid #263d32;background:#263d32;color:#fff;font-size:14px;text-decoration:none;cursor:pointer}
+#story{position:fixed;inset:0;z-index:20;background:#0b1220ee;overflow:auto;text-align:center;padding:16px}
+#story img{display:block;margin:0 auto 10px;max-height:68vh;max-width:100%;border-radius:16px}
+#story p{color:#fff;font-size:13px}
+</style>
+<style>
+body.in-room #invite,body.in-room #together-info{display:none!important}
+.sheet{position:fixed;inset:0;z-index:30;background:#0b1220f2;padding:20px;text-align:center;color:#fff;overflow:auto}
+.sheet input{width:100%;box-sizing:border-box;font-size:26px;padding:14px;border-radius:14px;border:0;margin:12px 0;background:#fff;color:#25352e}
+</style>
+<style>
+/* phone builder: one scroll, snowman pinned on top */
+@media(max-width:760px){
+.modal{display:block!important;overflow-y:auto!important}
+#builder-desc{display:none}
+.builder-layout{display:block!important;height:auto!important;overflow:visible!important}
+.builder-preview{position:sticky!important;top:-15px;z-index:3;height:38vh;min-height:220px!important;padding-bottom:6px;margin-bottom:14px;background:#cfe4f0}
+body.night .builder-preview{background:#101b36}
+.builder-preview .snowman{height:96%;width:auto;max-width:none}
+.builder-preview .ground{bottom:6px;height:22px;width:60%;left:20%}
+.builder-preview:after{display:none}
+.builder-panel{height:auto!important;max-height:none!important;overflow:visible!important}
+.builder-actions{position:static!important}
+}
+</style>
+<style>
+/* works even if the room class is missing */
+.modal:has(.invite) #invite,.modal:has(.invite) #together-info{display:none!important}
+@media(max-width:760px){
+header .right>span{display:none}
+header .right{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.modal{display:flex!important;flex-direction:column}
+.modal>*{flex-shrink:0}
+.builder-layout{display:contents!important}
+#builder-kicker,#builder-title{order:-3}
+#builder-title{font-size:28px;margin:4px 40px 8px 0}
+.builder-preview{order:-2;height:36vh}
+.mode-tabs{order:-1;margin:0 0 10px}
+.mode-info{margin:0 0 8px;font-size:13px}
+#invite{margin-bottom:10px}
+.invite{padding:10px}
+.invite b{font-size:20px}
+.invite div,.invite small{display:none}
+.invite .pill{margin:3px;padding:8px 12px;font-size:13px}
+}
+</style>
+</head>
+<body>
+  <main class="page">
+    <header><div class="brand">SnowMates<span style="font:10px Arial;vertical-align:top;margin-left:3px">®</span></div><div class="right"><span>A little winter magic</span><button class="link" onclick="openBuilder('solo')">Make yours ↗</button></div></header>
+    <section class="hero"><div class="copy"><div class="eyebrow">YOUR LITTLE WINTER RITUAL</div><h1>Make room<br>for a little <i>magic.</i></h1><p>Build a snowman with your favorite person.<br>A small, snowy moment to make your own.</p><div class="actions"><button class="primary" onclick="openBuilder('solo')">❄ &nbsp; Build solo &nbsp;↗</button><button class="secondary" onclick="openBuilder('together')">♡ &nbsp; Build together</button></div><div class="note"><b>✳</b>No sign-up. Just the two of you.</div></div>
+      <div class="art"><div class="halo"></div><div class="ground"></div><div class="snowman" id="snowman"></div><div class="caption"><span>◉ &nbsp; A fresh snowfall</span><span>A LITTLE WINTER MAGIC</span></div></div>
+    </section><footer><span>Made for slow days &amp; the people you love.</span><span>© SNOWMATES · 2026</span></footer>
+  </main>
+  <section id="builder" class="modal"><button class="close" onclick="closeBuilder()">×</button><div class="eyebrow" id="builder-kicker">YOUR WINTER MOMENT</div><h2 id="builder-title">Your snowman</h2><p id="builder-desc">Choose an accessory. Your snowman stays in view as you build.</p><div class="mode-tabs"><button id="solo-tab" onclick="setMode('solo')">✳ &nbsp; Solo</button><button id="together-tab" onclick="setMode('together')">♡ &nbsp; Together</button></div><div id="together-info" class="mode-info" style="display:none">Two people, one snowman. Create a room, share the invite link, and build together with live updates.</div><button id="invite" class="save" style="display:none" onclick="invitePerson()">Create invitation link ↗</button><div id="room-status" class="mode-info" style="display:none"></div><div class="builder-layout"><div class="builder-preview"><div class="ground"></div><div class="snowman" id="builder-snowman"></div></div><div class="builder-panel"><div id="accessories"></div><div class="accessory-group"><div class="group-title">ACCENT COLOUR</div><div class="color-row" id="colors"></div></div><div class="builder-actions"><button class="save" onclick="saveSnowman()">Save snowman ↗</button><button class="share-button" onclick="shareSnowman()">Share snowman ↗</button><span id="save-status" role="status" aria-live="polite"></span></div></div></div></section>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script>
+  const groups={HATS:['Knit beanie','Pom beanie','Top hat','Santa hat','Earmuffs','Beret','Flower crown','Deer antlers'],SCARVES:['Chunky knit','Candy stripe','Tartan','Soft fringe','Bow scarf','Cowl','Capelet','Long wrap'],FACES:['Coal eyes','Button eyes','Sleepy eyes','Wink','Rosy cheeks','Freckles','Happy smile','Little grin'],NOSES:['Classic carrot','Tiny carrot','Round carrot','Berry nose','Gold button','No nose'],BUTTONS:['Coal pebble','Wood buttons','Gold stars','Red buttons','Pearl buttons','Tiny hearts'],MITTENS:['Pine mittens','Rose mittens','Berry mittens','Cream mittens','Striped mittens'],DECORATIONS:['Holly sprig','Snowflake pin','Little bow','Golden star','Daisy','Berry cluster','Bell','Tiny bird'],LIGHTS:['Warm fairy lights','Pastel lights','Berry lights','Golden lights','Icy blue lights'],ARMS:['Wooden twig arms','No arms']};
+  const palette=[['Pine','#718679'],['Rose','#c78780'],['Berry','#9b5360'],['Cream','#e4d8b8'],['Sky','#8daab4'],['Plum','#89768f'],['Gold','#c49b55']];let selected={HATS:'Knit beanie',SCARVES:'Chunky knit',NOSES:'Classic carrot',BUTTONS:'Coal pebble',ARMS:'Wooden twig arms'};let chosenColor='Pine';let mode='solo';try{const saved=JSON.parse(localStorage.getItem('snowmates-look')||'null');if(saved){selected=saved.selected||{};chosenColor=saved.chosenColor||'Pine'}}catch{}
+  function openBuilder(next='solo'){document.getElementById('builder').classList.add('open');setMode(next)}function closeBuilder(){document.getElementById('builder').classList.remove('open')}
+  function setMode(next){mode=next;document.getElementById('solo-tab').classList.toggle('active',next==='solo');document.getElementById('together-tab').classList.toggle('active',next==='together');document.getElementById('together-info').style.display=next==='together'?'block':'none';document.getElementById('invite').style.display=next==='together'?'inline-block':'none';document.getElementById('builder-kicker').textContent=next==='together'?'A LITTLE MOMENT, MADE TOGETHER':'YOUR WINTER MOMENT';document.getElementById('builder-title').textContent=next==='together'?'Your snowman for two':'Your snowman'}
+  let roomRef=null,applyingRemote=false,firebaseReady=false,fbAuth=null,fbDb=null;const fbConfig={apiKey:'AIzaSyBCP-hDPmrAXryw04-KkI4wqI27-PizNdc',authDomain:'snowmates-845e1.firebaseapp.com',databaseURL:'https://snowmates-845e1-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'snowmates-845e1',storageBucket:'snowmates-845e1.firebasestorage.app',messagingSenderId:'440231616565',appId:'1:440231616565:web:ffba907929940c03df117c'};try{if(window.firebase){firebase.initializeApp(fbConfig);fbAuth=firebase.auth();fbDb=firebase.database();firebaseReady=true}}catch(error){console.error('Firebase did not initialize',error)}
+  function roomState(){return{selected,chosenColor}}
+  function attachRoom(id){roomRef=fbDb.ref('rooms/'+id);roomRef.child('state').on('value',snap=>{const value=snap.val();if(!value)return;applyingRemote=true;selected=value.selected||{};chosenColor=value.chosenColor||'Pine';render();applySnowman();localStorage.setItem('snowmates-look',JSON.stringify({mode,selected,chosenColor}));applyingRemote=false});roomRef.onDisconnect().cancel();const status=document.getElementById('room-status');status.style.display='block';status.textContent='You’re in a shared snowman room. Changes sync live.'}
+  async function invitePerson(){const status=document.getElementById('room-status');status.style.display='block';status.textContent='Creating your shared room…';try{if(location.protocol==='file:'){throw new Error('This page is opened as a local file. Run npm run dev to test on this device, or deploy to Firebase Hosting to invite someone else.')}if(!firebaseReady)throw new Error('Firebase could not load. Check your connection, then reload the page.');const credential=await fbAuth.signInAnonymously();const roomId=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');const room=fbDb.ref('rooms/'+roomId);await room.set({createdAt:firebase.database.ServerValue.TIMESTAMP,members:{owner:credential.user.uid},state:roomState()});attachRoom(roomId);const url=new URL(location.href);url.searchParams.set('room',roomId);try{await navigator.clipboard.writeText(url.href)}catch{}showInvite(status,url.href)}catch(error){status.textContent='Could not create room: '+(error.message||error);console.error(error)}}
+  async function joinRoomFromLink(){const id=new URL(location.href).searchParams.get('room');if(!id)return;const status=document.getElementById('room-status');status.style.display='block';status.textContent='Joining shared room…';try{if(!firebaseReady)throw new Error('Firebase could not load. Check your connection, then reload the page.');const credential=await fbAuth.signInAnonymously();const room=fbDb.ref('rooms/'+id);const snapshot=await room.once('value');const data=snapshot.val();if(!data)throw new Error('This room was not found. Ask the host to create a new invite link.');if(!data.members||!data.members.owner)throw new Error('This invite uses an older room format. Ask the host to create a new room and send its new link.');if(data.members.owner===credential.user.uid||data.members.guest===credential.user.uid){openBuilder('together');attachRoom(id);return}if(data.members.guest)throw new Error('This room already has two people. Ask the host to create another room.');await room.child('members/guest').set(credential.user.uid);openBuilder('together');attachRoom(id)}catch(error){status.textContent='Could not join room: '+(error.message||'Check that the latest database rules have been deployed.');console.error(error)}}
+    function render(){const root=document.getElementById('accessories');root.innerHTML='';Object.entries(groups).forEach(([group,items])=>{const title=document.createElement('div');title.className='group-title';title.textContent=group+(selected[group]?'  ·  ON YOUR SNOWMAN':'');root.appendChild(title);const grid=document.createElement('div');grid.className='options';items.forEach((item,i)=>{const b=document.createElement('button');b.className='option'+(selected[group]===item?' selected':'');b.innerHTML='<span class="emoji">'+emoji(group,i)+'</span><span>'+item+'</span>';b.onclick=()=>{selected[group]=selected[group]===item?'':item;render();applySnowman();playSoftChime();localStorage.setItem('snowmates-look',JSON.stringify({mode,selected,chosenColor}));if(roomRef&&!applyingRemote)roomRef.child('state').set(roomState()).catch(console.error)};grid.appendChild(b)});root.appendChild(grid)});const c=document.getElementById('colors');c.innerHTML='';palette.forEach(([name,value])=>{const b=document.createElement('button');b.className='swatch'+(chosenColor===name?' active':'');b.title=name;b.style.background=value;b.onclick=()=>{chosenColor=name;render();applySnowman();localStorage.setItem('snowmates-look',JSON.stringify({mode,selected,chosenColor}));if(roomRef&&!applyingRemote)roomRef.child('state').set(roomState()).catch(console.error)};c.appendChild(b)})}
+  function emoji(g,i){const map={HATS:['🧶','🧢','🎩','🎅','🧣','🪡','🌼','🦌'],SCARVES:['🧣','🍬','🧵','🧶','🎀','🧣','🧥','🧣'],FACES:['⚫','🟤','😌','😉','😊','✨','☺️','🙂'],NOSES:['🥕','🥕','🥕','🔴','🟡','○'],BUTTONS:['⚫','🪵','⭐','🔴','⚪','💛'],MITTENS:['🧤','🧤','🧤','🧤','🧤'],DECORATIONS:['🌿','❄️','🎀','⭐','🌼','🫐','🔔','🐦'],LIGHTS:['💡','🌈','🔴','✨','💙']};return map[g]?.[i]||'✦'}
+  let savedSnowmanFile=null,savedSnowmanUrl=null;function saveSnowman(){try{localStorage.setItem('snowmates-look',JSON.stringify({mode,selected,chosenColor}))}catch{}downloadSnowman()}
+  function shareSnowman(){const status=document.getElementById('save-status');if(!savedSnowmanFile){if(status)status.textContent='Tap Save snowman first to prepare the image, then tap Share.';return}if(navigator.share&&navigator.canShare?.({files:[savedSnowmanFile]})){navigator.share({files:[savedSnowmanFile],title:'My SnowMates snowman',text:'I made this snowman with SnowMates!'}).catch(error=>{if(error.name!=='AbortError'&&status)status.textContent='Sharing was unavailable. Use Download PNG, then attach it in your social app.'});return}if(navigator.share){navigator.share({title:'My SnowMates snowman',text:'Build a snowman with me on SnowMates',url:location.href}).catch(()=>{})}else if(status)status.textContent='Use Download PNG, then attach it to your Facebook or Instagram post/story.'}
+  function downloadSnowman(){const status=document.getElementById('save-status');const source=document.querySelector('#builder-snowman svg');if(!source){if(status)status.textContent='Open the builder before saving.';return}if(status)status.textContent='Preparing your snowman image…';const svg=source.cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','600');svg.setAttribute('height','860');const markup=new XMLSerializer().serializeToString(svg);const svgUrl=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml;charset=utf-8'}));const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');if(!ctx){URL.revokeObjectURL(svgUrl);if(status)status.textContent='Image saving is not supported in this browser.';return}const night=document.body.classList.contains('night');ctx.fillStyle=night?'#17231f':'#f1f3eb';ctx.fillRect(0,0,1080,1350);const glow=ctx.createRadialGradient(540,660,100,540,660,640);glow.addColorStop(0,night?'#35483e':'#e2e9df');glow.addColorStop(1,'transparent');ctx.fillStyle=glow;ctx.fillRect(0,0,1080,1350);ctx.fillStyle=night?'#f0eee5':'#283a32';ctx.font='italic 48px Georgia';ctx.textAlign='center';ctx.fillText('A little winter magic',540,100);ctx.drawImage(img,240,180,600,860);ctx.font='20px Arial';ctx.fillStyle=night?'#c7d0c8':'#65756a';ctx.fillText('Made with SnowMates',540,1260);canvas.toBlob(blob=>{URL.revokeObjectURL(svgUrl);if(!blob){if(status)status.textContent='Could not create the image. Try another browser.';return}if(savedSnowmanUrl)URL.revokeObjectURL(savedSnowmanUrl);savedSnowmanUrl=URL.createObjectURL(blob);savedSnowmanFile=new File([blob],'my-snowmate.png',{type:'image/png'});const a=document.createElement('a');a.href=savedSnowmanUrl;a.download='my-snowmate.png';a.style.display='none';document.body.appendChild(a);a.click();a.remove();if(status){status.replaceChildren(document.createTextNode('Image ready. If it did not download, '));const link=document.createElement('a');link.href=savedSnowmanUrl;link.download='my-snowmate.png';link.textContent='tap here to download PNG';status.append(link)}},'image/png')};img.onerror=()=>{URL.revokeObjectURL(svgUrl);if(status)status.textContent='Could not draw the snowman image in this browser.'};img.src=svgUrl}  
+  function drawSnowman(p){
+    const col=(palette.find(x=>x[0]===chosenColor)||palette[0])[1], S=selected;
+    const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+    const P=(d,f,st='none',w=0)=>`<path d="${d}" fill="${f}" stroke="${st}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const T=(x,y,t,sz,f='#333')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${f}" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+    const dark='#303a37';
+    let o=`<defs><radialGradient id="${p}snow" cx="35%" cy="28%" r="75%"><stop offset="35%" stop-color="#fffefa"/><stop offset="100%" stop-color="#d9ded6"/></radialGradient>
+    <pattern id="${p}stripe" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="16" height="16" fill="#f1e6d2"/><rect width="8" height="16" fill="${col}"/></pattern>
+    <pattern id="${p}tartan" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="${col}"/><path d="M0 9H18M9 0V18" stroke="#e2c98f" stroke-width="3"/><path d="M0 2H18M2 0V18" stroke="#9b4650" stroke-width="2"/></pattern></defs>`;
+    // arms (behind the body)
+    const arms=S.ARMS==='Wooden twig arms';
+    if(arms) o+=P('M95 190L40 162M58 171L48 147M60 172L36 178M205 190L260 162M242 171L252 147M240 172L264 178','none','#7b5537',7);
+    // body
+    o+=`<ellipse cx="150" cy="320" rx="105" ry="95" fill="url(#${p}snow)"/>`+C(150,190,70,`url(#${p}snow)`)+C(150,95,52,`url(#${p}snow)`);
+    // mittens
+    if(S.MITTENS){
+      const m={'Pine mittens':'#587060','Rose mittens':'#c78780','Berry mittens':'#9b5360','Cream mittens':'#dccb9f','Striped mittens':`url(#${p}stripe)`}[S.MITTENS];
+      (arms?[[40,162,-60],[260,162,60]]:[[82,206,20],[218,206,-20]]).forEach(([x,y,r])=>{o+=`<g transform="translate(${x} ${y}) rotate(${r})">`+P('M-11 8V-6Q-11-20 0-20Q11-20 11-6Q21-9 19 0L11 8Z',m)+`<rect x="-13" y="7" width="26" height="8" rx="3" fill="#f1e6d2"/></g>`});
+    }
+    // lights: a sagging wire with bulbs
+    if(S.LIGHTS){
+      const L={'Warm fairy lights':['#f0b650'],'Pastel lights':['#f4a9b8','#a9d4c0','#b9b0e8','#f6d58a'],'Berry lights':['#b8455f','#d9707f'],'Golden lights':['#d4a53c','#f1cf6d'],'Icy blue lights':['#6fb3d9','#a8d8ee']}[S.LIGHTS];
+      [[72,278,150,335,228,278,9]].forEach(([x1,y1,cx,cy,x2,y2,n])=>{o+=P(`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`,'none','#52665a',2);
+        for(let i=0;i<n;i++){const t=(i+.5)/n,u=1-t;o+=C(u*u*x1+2*u*t*cx+t*t*x2,u*u*y1+2*u*t*cy+t*t*y2+5,5,L[i%L.length])}});
+    }
+    // buttons
+    [190,216,242].forEach(y=>{const b=S.BUTTONS;
+      if(b==='Gold stars')o+=T(150,y,'★',20,'#c69c50');
+      else if(b==='Tiny hearts')o+=T(150,y,'♥',20,'#c77e87');
+      else if(b)o+=C(150,y,7,{'Wood buttons':'#9a704c','Red buttons':'#b4514f','Pearl buttons':'#efe6d3'}[b]||dark)+(b==='Wood buttons'?C(147,y,1.3,'#4a3222')+C(153,y,1.3,'#4a3222'):'')});
+    // face
+    const f=S.FACES, eye=x=>f==='Button eyes'?C(x,84,7,'#70464f')+C(x,84,2,'#e9c9c9'):C(x,84,5,dark);
+    if(f==='Sleepy eyes')o+=P('M125 83q8 8 16 0M159 83q8 8 16 0','none',dark,3);
+    else if(f==='Wink')o+=eye(133)+P('M159 84q8-7 16 0','none',dark,3);
+    else o+=eye(133)+eye(167);
+    if(f==='Rosy cheeks')o+=C(118,102,8,'#e8a5a0')+C(182,102,8,'#e8a5a0');
+    if(f==='Freckles')[118,126,122,178,186,182].forEach((x,i)=>o+=C(x,i%3===2?106:100,1.8,'#c98a70'));
+    if(f==='Happy smile')o+=P('M132 114q18 18 36 0','none',dark,3.5);
+    if(f==='Little grin')o+=P('M141 118q10 8 19-2','none',dark,3);
+    const nose=S.NOSES||'Classic carrot';
+    if(nose==='Classic carrot')o+=P('M148 93L190 104L148 108Z','#e08a45');
+    if(nose==='Tiny carrot')o+=P('M148 95L170 102L148 107Z','#e08a45');
+    if(nose==='Round carrot')o+=`<ellipse cx="156" cy="101" rx="14" ry="9" fill="#e08a45"/>`;
+    if(nose==='Berry nose')o+=C(150,100,8,'#a94f5a');
+    if(nose==='Gold button')o+=C(150,100,8,'#c49b55');
+    // scarf
+    const sc=S.SCARVES;
+    if(sc){
+      const fill=sc==='Candy stripe'?`url(#${p}stripe)`:sc==='Tartan'?`url(#${p}tartan)`:col;
+      const tail=h=>`<g transform="rotate(-8 178 150)"><rect x="166" y="146" width="24" height="${h}" rx="5" fill="${fill}"/></g>`;
+      const band='M104 127Q150 156 196 127L204 144Q150 182 96 144Z';
+      if(sc==='Capelet')o+=P('M108 130Q150 155 192 130L225 190Q150 222 75 190Z',fill)+C(150,160,6,'#f1e6d2');
+      else if(sc==='Cowl')o+=P('M106 122Q150 150 194 122L208 158Q150 196 92 158Z',fill)+P('M101 146Q150 176 199 146','none','#fff6',4);
+      else{
+        o+=tail(sc==='Long wrap'?115:68)+P(band,fill);
+        if(sc==='Chunky knit')o+=P('M108 142l8 9 8-5 8 10 9-6 9 8 9-8 9 6 8-10 8 5 8-9','none','#fff8',3);
+        if(sc==='Soft fringe')[0,6,12,18].forEach(i=>o+=P(`M${178+i} 213l1 14`,'none',col,3));
+        if(sc==='Bow scarf')o+=P('M170 152l-22-13v26zM170 152l22-13v26z',col,'#fff9',2)+C(170,152,7,col);
+      }
+    }
+    // decoration pinned on the chest
+    const d={'Holly sprig':'🌿','Snowflake pin':'❄️','Little bow':'🎀','Golden star':'⭐','Daisy':'🌼','Berry cluster':'🫐','Bell':'🔔','Tiny bird':'🐦'}[S.DECORATIONS];
+    if(d)o+=T(116,197,d,24);
+    // hats
+    const h=S.HATS, brim=(f,y=50)=>`<rect x="104" y="${y}" width="92" height="15" rx="7" fill="${f}"/>`;
+    if(h==='Knit beanie'||h==='Pom beanie'){o+=P('M110 56Q112 14 150 14Q188 14 190 56Z',col)+brim(col)+P('M112 57h76','none','#0003',3);if(h==='Pom beanie')o+=C(150,12,12,'#eee8d9')}
+    if(h==='Top hat')o+=`<rect x="120" y="0" width="60" height="55" rx="4" fill="#38463f"/><rect x="120" y="38" width="60" height="10" fill="${col}"/>`+brim('#2b3631');
+    if(h==='Santa hat')o+=P('M110 56Q125 0 170 14Q195 24 205 58Q180 35 188 56Z','#b4514f')+brim('#f5eee1')+C(205,61,10,'#f5eee1');
+    if(h==='Beret')o+=`<ellipse cx="143" cy="47" rx="52" ry="18" transform="rotate(-10 143 47)" fill="${col}"/>`+P('M140 30l-3-10','none',col,5);
+    if(h==='Earmuffs')o+=P('M99 90Q96 34 150 34Q204 34 201 90','none',dark,6)+C(99,92,15,col)+C(201,92,15,col);
+    if(h==='Flower crown'){o+=P('M112 62Q150 36 188 62','none','#6d8a63',6);[[114,61],[130,51],[150,48],[170,51],[186,61]].forEach(([x,y],i)=>o+=T(x,y,i%2?'🌼':'🌸',19))}
+    if(h==='Deer antlers')o+=P('M128 52L112 12M119 29L98 24M116 20L122 4M172 52L188 12M181 29L202 24M184 20L178 4','none','#8a6444',7);
+    return `<svg viewBox="0 0 300 430" role="img" aria-label="Your snowman">${o}</svg>`;
+  }
+  function applySnowman(){for(const id of ['snowman','builder-snowman']){const el=document.getElementById(id);if(el)el.innerHTML=drawSnowman(id+'-')}}
+
+  function scenery(p){
+    const tree=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-4" y="-6" width="8" height="14" fill="#6b5140"/><path d="M0-90L22-52H11L30-24H17L36 0H-36L-17-24H-30L-11-52H-22Z" fill="var(--tree)"/><path d="M0-90L11-71Q0-75-11-71Z" fill="var(--near)"/></g>`;
+    const dots=(n,a,b,h,r)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*a+17)%400}" cy="${(i*b+11)%h}" r="${r+(i%3)*.5}" fill="#fff"/>`).join('');
+    return `<svg class="scenery" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="${p}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+    <rect width="400" height="500" fill="url(#${p}sky)"/>
+    <g style="opacity:var(--star)">${dots(36,73,47,240,.6)}</g>
+    <circle cx="315" cy="85" r="46" fill="var(--orb)" opacity=".2"/><circle cx="315" cy="85" r="27" fill="var(--orb)"/>
+    <path d="M0 320L75 215L135 290L230 190L320 295L360 250L400 285V500H0Z" fill="var(--far)"/>
+    <path d="M0 340Q90 290 185 340T400 325V500H0Z" fill="var(--mid)"/>
+    ${tree(30,372,1)}${tree(68,358,.65)}${tree(378,385,1.15)}
+    <g transform="translate(305 340)"><rect width="58" height="40" fill="#8b5f4d"/><path d="M-8 3L29-28L66 3Z" fill="#70404a"/><path d="M-8 3L29-28L66 3L58 3L29-20L0 3Z" fill="var(--near)"/><rect x="10" y="11" width="15" height="14" rx="2" fill="var(--glow)"/><rect x="36" y="14" width="13" height="26" fill="#4c342d"/></g>
+    <path d="M0 405Q100 370 215 405T400 395V500H0Z" fill="var(--near)"/>
+    <g opacity=".75">${dots(40,97,83,430,1.2)}</g></svg>`;
+  }
+  document.querySelectorAll('.art,.builder-preview').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',scenery('bg'+i)));
+  const headerRight=document.querySelector('header .right');const toggle=document.createElement('button');toggle.id='mode-toggle';toggle.type='button';headerRight.insertBefore(toggle,headerRight.lastElementChild);const soundToggle=document.createElement('button');soundToggle.id='sound-toggle';soundToggle.type='button';headerRight.insertBefore(soundToggle,headerRight.lastElementChild);let soundOn=true;try{const savedSound=localStorage.getItem('snowmates-sound');soundOn=savedSound===null||savedSound==='1'}catch{}function setSound(on){soundOn=on;soundToggle.textContent=on?'♫ Sound on':'♪ Sound off';soundToggle.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');try{localStorage.setItem('snowmates-sound',on?'1':'0')}catch{}}setSound(soundOn);soundToggle.onclick=()=>setSound(!soundOn);function playSoftChime(){if(!soundOn)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;const ctx=new Ctx();const now=ctx.currentTime;const master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination);const notes=[{f:783.99,t:0,d:.55},{f:1046.5,t:.12,d:.65},{f:1318.51,t:.24,d:.8},{f:1567.98,t:.38,d:.95},{f:2093,t:.54,d:1.15}];notes.forEach((n,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=i%2?'sine':'triangle';osc.frequency.setValueAtTime(n.f,now+n.t);gain.gain.setValueAtTime(.0001,now+n.t);gain.gain.exponentialRampToValueAtTime(i===4?.009:.014,now+n.t+.035);gain.gain.exponentialRampToValueAtTime(.0001,now+n.t+n.d);osc.connect(gain);gain.connect(master);osc.start(now+n.t);osc.stop(now+n.t+n.d+.03)});const length=1.8;const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*length),ctx.sampleRate);const data=buffer.getChannelData(0);for(let i=0;i<data.length;i++){const fade=Math.pow(1-i/data.length,3);data[i]=(Math.random()*2-1)*fade*.11}const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),ng=ctx.createGain();noise.buffer=buffer;filter.type='lowpass';filter.frequency.value=2100;ng.gain.setValueAtTime(.0001,now);ng.gain.exponentialRampToValueAtTime(.012,now+.12);ng.gain.exponentialRampToValueAtTime(.0001,now+length);noise.connect(filter);filter.connect(ng);ng.connect(master);noise.start(now);noise.stop(now+length);setTimeout(()=>ctx.close(),2300)}catch{}}
+  function setNight(on){document.body.classList.toggle('night',on);toggle.textContent=on?'☀ Day':'☾ Night';toggle.setAttribute('aria-label',on?'Switch to day mode':'Switch to night mode');try{localStorage.setItem('snowmates-night',on?'1':'0')}catch{}}
+  toggle.onclick=()=>setNight(!document.body.classList.contains('night'));
+  let night=true;try{const savedTheme=localStorage.getItem('snowmates-night');night=savedTheme===null||savedTheme==='1'}catch{}
+  setNight(night);
+  render();applySnowman();if(!/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent))joinRoomFromLink();
+  </script>
+<script>
+let meta={name:'',a:'',b:''};try{Object.assign(meta,JSON.parse(localStorage.getItem('snowmates-names'))||{})}catch{}
+const box=document.createElement('div');box.className='names';
+box.innerHTML=[['name','Snowman’s name','Snowman'],['a','Your signature','Your name'],['b','Your person’s signature','Their name']].map(([k,l,h])=>`<label>${l}<input data-k="${k}" maxlength="20" placeholder="${h}"></label>`).join('');
+document.querySelector('.builder-actions').before(box);
+function showNames(){box.querySelector('[data-k="b"]').parentElement.style.display=mode==='solo'?'none':'';box.querySelectorAll('input').forEach(i=>{if(i!==document.activeElement)i.value=meta[i.dataset.k]||''});document.getElementById('builder-title').textContent=meta.name||(mode==='together'?'Your snowman for two':'Your snowman')}
+function keepNames(){try{localStorage.setItem('snowmates-names',JSON.stringify(meta))}catch{}}
+box.oninput=e=>{meta[e.target.dataset.k]=e.target.value;keepNames();showNames()};
+box.onchange=()=>{if(roomRef)roomRef.child('state').set(roomState()).catch(console.error)};
+roomState=()=>({selected,chosenColor,meta});
+const oldAttach=attachRoom;attachRoom=id=>{oldAttach(id);roomRef.child('state/meta').on('value',s=>{if(s.val()){meta={name:'',a:'',b:'',...s.val()};keepNames();showNames()}})};
+const oldMode=setMode;setMode=n=>{oldMode(n);showNames()};showNames();
+
+function pill(text,fn,href){const el=document.createElement(href?'a':'button');el.className='pill';el.textContent=text;if(href){el.href=href;el.target='_blank';el.rel='noopener'}else{el.type='button';el.onclick=fn}return el}
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);btn.textContent='Copied ✓'}catch{prompt('Copy this link:',t)}}
+function links(url,text){return[pill('WhatsApp',null,'https://wa.me/?text='+encodeURIComponent(text+' '+url)),pill('Facebook',null,'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url))]}
+function showInvite(status,url){const card=document.createElement('div');card.className='invite';
+  card.innerHTML='<b>You’re invited ❄</b><div>Send this to your person</div><small></small>';card.querySelector('small').textContent=url;
+  const text='Build a snowman with me!';
+  card.append(pill('Copy link',e=>copyText(url,e.target)),...links(url,text));
+  if(navigator.share)card.append(pill('More apps',()=>navigator.share({title:'SnowMates',text,url}).catch(()=>{})));
+  status.replaceChildren(card)}
+
+function loadSvg(el,w,h){const c=el.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width',w);c.setAttribute('height',h);
+  const css=getComputedStyle(document.body);
+  const m=new XMLSerializer().serializeToString(c).replace(/var\((--[\w-]+)\)/g,(_,v)=>css.getPropertyValue(v).trim());
+  return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(m)})}
+async function makeStory(){
+  const status=document.getElementById('save-status');status.textContent='Making your story…';
+  try{
+    await Promise.all([document.fonts.load("600 80px 'Dancing Script'"),document.fonts.load("italic 80px 'Playfair Display'")]).catch(()=>{});
+    const back=await loadSvg(document.querySelector('.builder-preview .scenery'),1080,1350);
+    const man=await loadSvg(document.querySelector('#builder-snowman svg'),660,946);
+    const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+    const night=document.body.classList.contains('night');
+    x.fillStyle=getComputedStyle(document.body).getPropertyValue('--sky1').trim();x.fillRect(0,0,1080,1920);
+    x.drawImage(back,0,570,1080,1350);x.drawImage(man,210,720,660,946);
+    x.textAlign='center';x.fillStyle=night?'#f4f0e6':'#26362e';
+    x.font='36px Arial';x.fillText('a little winter memory',540,200);
+    x.font="italic 92px 'Playfair Display',Georgia";x.fillText(meta.name||'Our snowman',540,320,960);
+    x.font='32px Arial';x.fillText(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),540,390);
+    x.fillStyle='#26362e';x.font="600 76px 'Dancing Script',cursive";
+    x.fillText([meta.a,mode==='together'?meta.b:''].filter(Boolean).join('  &  '),540,1770,960);
+    x.font='24px Arial';x.fillText('made with SnowMates',540,1860);
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+    status.textContent='';showStory(c.toDataURL('image/png'),new File([blob],'snowmates-story.png',{type:'image/png'}));
+  }catch(err){console.error(err);status.textContent='Could not make the picture. Please try again.'}}
+function showStory(src,file){
+  document.getElementById('story')?.remove();const o=document.createElement('div');o.id='story';
+  const img=new Image();img.src=src;img.alt='Your snowman story';
+  const save=pill('Download',null,URL.createObjectURL(file));save.download=file.name;save.removeAttribute('target');
+  o.append(img,save);
+  if(navigator.canShare?.({files:[file]}))o.append(pill('Share picture',()=>navigator.share({files:[file]}).catch(()=>{})));
+  o.append(...links(location.origin+location.pathname,'Build a snowman on SnowMates!'),pill('Close',()=>o.remove()));
+  const tip=document.createElement('p');tip.textContent='Phone: if Download does nothing, press and hold the picture to save it. For Instagram, use Share picture, or upload the saved image to your story.';
+  o.append(tip);document.body.append(o)}
+saveSnowman=shareSnowman=makeStory;
+</script>
+<script>
+const inApp=/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent);
+try{const m=location.hash.match(/^#look=(.+)/);if(m){const d=JSON.parse(decodeURIComponent(m[1]));selected=d.selected;chosenColor=d.chosenColor;meta={name:'',a:'',b:'',...d.meta};keepNames();localStorage.setItem('snowmates-look',JSON.stringify({mode,selected,chosenColor}));history.replaceState(null,'',location.pathname+location.search);render();applySnowman();showNames()}}catch(e){console.error(e)}
+const prevAttach=attachRoom;attachRoom=id=>{prevAttach(id);document.body.classList.add('in-room')};
+
+function openOutside(keepRoom){
+  const u=new URL(location.href);
+  if(!keepRoom){u.search='';u.hash='look='+encodeURIComponent(JSON.stringify(roomState()))}
+  if(/Android/i.test(navigator.userAgent))location.href='intent://'+u.host+u.pathname+u.search+(u.hash?u.hash:'')+'#Intent;scheme=https;package=com.android.chrome;end';
+  else copyText(u.href,{set textContent(v){alert('Link copied. Paste it in Safari.')}});
+}
+function gate(){const o=document.createElement('div');o.className='sheet';
+  o.innerHTML='<h2>Open in your browser ❄</h2><p>Messenger cannot save or share pictures. Open this in Chrome or Safari, or tap ⋯ at the top and choose “Open in browser”.</p>';
+  o.append(pill('Open in browser',()=>openOutside(true)),pill('Continue here',()=>{o.remove();joinRoomFromLink()}));document.body.append(o)}
+if(inApp)gate();
+
+const story=showStory;showStory=(src,file)=>{story(src,file);const o=document.getElementById('story');
+  o.querySelectorAll('a[href*="wa.me"],a[href*="facebook.com"]').forEach(a=>a.remove());
+  if(inApp){o.querySelector('a[download]')?.remove();o.querySelector('p').textContent='Messenger cannot save pictures. Tap below, then press Save snowman again in your browser.';o.querySelector('img').after(pill('Open in browser to save',()=>openOutside(false)))}
+  else o.querySelector('p').textContent='Tap “Share picture” to send the image to WhatsApp, Instagram or Facebook.'};
+
+function typeBig(field){
+  const k=field.dataset.k,o=document.createElement('div');o.className='sheet';
+  const label=document.createElement('div');label.textContent=field.parentElement.textContent;
+  const i=document.createElement('input');i.maxLength=20;i.value=meta[k]||'';i.placeholder=field.placeholder;i.enterKeyHint='done';
+  const done=()=>{o.remove();box.onchange()};
+  i.oninput=()=>{meta[k]=i.value;keepNames();showNames()};i.onkeydown=e=>{if(e.key==='Enter')done()};
+  o.append(label,i,pill('Done',done));document.body.append(o);i.focus()}
+if(matchMedia('(max-width:760px)').matches)box.querySelectorAll('input').forEach(f=>{f.readOnly=true;f.onclick=()=>typeBig(f)});
+</script>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null && (data.child('members/owner').val() === auth.uid || data.child('members/guest').val() === auth.uid || !data.child('members/guest').exists())",
+        ".write": "auth != null && ((!data.exists() && newData.child('members/owner').val() === auth.uid && !newData.child('members/guest').exists()) || (data.child('members/owner').val() === auth.uid && newData.child('members/owner').val() === auth.uid && newData.child('members/guest').val() === data.child('members/guest').val()) || (data.child('members/guest').val() === auth.uid && newData.child('members/owner').val() === data.child('members/owner').val() && newData.child('members/guest').val() === auth.uid) || (data.child('members/owner').exists() && !data.child('members/guest').exists() && newData.child('members/owner').val() === data.child('members/owner').val() && newData.child('members/guest').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['createdAt', 'members', 'state'])",
+        "members": {
+          ".validate": "newData.hasChildren(['owner']) && newData.child('owner').isString() && (!newData.child('guest').exists() || newData.child('guest').isString())"
+        },
+        "state": {
+          ".validate": "newData.hasChildren(['selected', 'chosenColor'])"
+        },
+        "createdAt": { ".validate": "newData.isNumber()" }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.firebase/
+.env
+.env.*
+!.env.example
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*.pem
+*.key
+serviceAccountKey*.json
+30141c97-db38-4410-b53f-ac069a9a8214.jpg
