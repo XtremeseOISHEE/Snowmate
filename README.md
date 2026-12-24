@@ -2,6 +2,8 @@
 
 SnowMates is a small winter experience for making a snowman with a friend, partner, or family member. The main page uses a front-facing 2.5D illustration and a large accessory picker.
 
+**Live site:** [https://snowmates-845e1.web.app/](https://snowmates-845e1.web.app/)
+
 ## Features
 
 - Solo snowman builder with hats, scarves, faces, noses, buttons, mittens, decorations, lights, and colours.
