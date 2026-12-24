@@ -103,11 +103,23 @@ header .right{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .invite .pill{margin:3px;padding:8px 12px;font-size:13px}
 }
 </style>
+  <style>
+    html.builder-open,body.builder-open{overflow:hidden!important;overscroll-behavior:none}
+    @media(max-width:760px){
+      .modal:not(.open){display:none!important}
+      .modal.open{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;box-sizing:border-box;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;z-index:10!important;border-radius:0}
+      .builder-preview{top:0!important}
+      .builder-panel{overflow:visible!important}
+      .mode-tabs #together-tab{flex:1.6;font-size:14px;font-weight:700}
+      .mode-tabs #together-tab.active{background:#1f4a38;border-color:#1f4a38;color:#fff}
+      body.night .mode-tabs #together-tab.active{background:#fff;border-color:#fff;color:#18233a}
+    }
+  </style>
 </head>
 <body>
   <main class="page">
-    <header><div class="brand">SnowMates<span style="font:10px Arial;vertical-align:top;margin-left:3px">®</span></div><div class="right"><span>A little winter magic</span><button class="link" onclick="openBuilder('solo')">Make yours ↗</button></div></header>
-    <section class="hero"><div class="copy"><div class="eyebrow">YOUR LITTLE WINTER RITUAL</div><h1>Make room<br>for a little <i>magic.</i></h1><p>Build a snowman with your favorite person.<br>A small, snowy moment to make your own.</p><div class="actions"><button class="primary" onclick="openBuilder('solo')">❄ &nbsp; Build solo &nbsp;↗</button><button class="secondary" onclick="openBuilder('together')">♡ &nbsp; Build together</button></div><div class="note"><b>✳</b>No sign-up. Just the two of you.</div></div>
+    <header><div class="brand">SnowMates<span style="font:10px Arial;vertical-align:top;margin-left:3px">®</span></div><div class="right"><span>A little winter magic</span><button class="link" onclick="openBuilder('together')">Make yours ↗</button></div></header>
+    <section class="hero"><div class="copy"><div class="eyebrow">YOUR LITTLE WINTER RITUAL</div><h1>Make room<br>for a little <i>magic.</i></h1><p>Build a snowman with your favorite person.<br>A small, snowy moment to make your own.</p><div class="actions"><button class="primary" onclick="openBuilder('together')">♡ &nbsp; Build together</button><button class="secondary" onclick="openBuilder('solo')">❄ &nbsp; Build solo &nbsp;↗</button></div><div class="note"><b>✳</b>No sign-up. Just the two of you.</div></div>
       <div class="art"><div class="halo"></div><div class="ground"></div><div class="snowman" id="snowman"></div><div class="caption"><span>◉ &nbsp; A fresh snowfall</span><span>A LITTLE WINTER MAGIC</span></div></div>
     </section><footer><span>Made for slow days &amp; the people you love.</span><span>© SNOWMATES · 2026</span></footer>
   </main>
@@ -118,7 +130,7 @@ header .right{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   <script>
   const groups={HATS:['Knit beanie','Pom beanie','Top hat','Santa hat','Earmuffs','Beret','Flower crown','Deer antlers'],SCARVES:['Chunky knit','Candy stripe','Tartan','Soft fringe','Bow scarf','Cowl','Capelet','Long wrap'],FACES:['Coal eyes','Button eyes','Sleepy eyes','Wink','Rosy cheeks','Freckles','Happy smile','Little grin'],NOSES:['Classic carrot','Tiny carrot','Round carrot','Berry nose','Gold button','No nose'],BUTTONS:['Coal pebble','Wood buttons','Gold stars','Red buttons','Pearl buttons','Tiny hearts'],MITTENS:['Pine mittens','Rose mittens','Berry mittens','Cream mittens','Striped mittens'],DECORATIONS:['Holly sprig','Snowflake pin','Little bow','Golden star','Daisy','Berry cluster','Bell','Tiny bird'],LIGHTS:['Warm fairy lights','Pastel lights','Berry lights','Golden lights','Icy blue lights'],ARMS:['Wooden twig arms','No arms']};
   const palette=[['Pine','#718679'],['Rose','#c78780'],['Berry','#9b5360'],['Cream','#e4d8b8'],['Sky','#8daab4'],['Plum','#89768f'],['Gold','#c49b55']];let selected={HATS:'Knit beanie',SCARVES:'Chunky knit',NOSES:'Classic carrot',BUTTONS:'Coal pebble',ARMS:'Wooden twig arms'};let chosenColor='Pine';let mode='solo';try{const saved=JSON.parse(localStorage.getItem('snowmates-look')||'null');if(saved){selected=saved.selected||{};chosenColor=saved.chosenColor||'Pine'}}catch{}
-  function openBuilder(next='solo'){document.getElementById('builder').classList.add('open');setMode(next)}function closeBuilder(){document.getElementById('builder').classList.remove('open')}
+  function openBuilder(next='solo'){document.getElementById('builder').classList.add('open');document.documentElement.classList.add('builder-open');document.body.classList.add('builder-open');setMode(next)}function closeBuilder(){document.getElementById('builder').classList.remove('open');document.documentElement.classList.remove('builder-open');document.body.classList.remove('builder-open')}
   function setMode(next){mode=next;document.getElementById('solo-tab').classList.toggle('active',next==='solo');document.getElementById('together-tab').classList.toggle('active',next==='together');document.getElementById('together-info').style.display=next==='together'?'block':'none';document.getElementById('invite').style.display=next==='together'?'inline-block':'none';document.getElementById('builder-kicker').textContent=next==='together'?'A LITTLE MOMENT, MADE TOGETHER':'YOUR WINTER MOMENT';document.getElementById('builder-title').textContent=next==='together'?'Your snowman for two':'Your snowman'}
   let roomRef=null,applyingRemote=false,firebaseReady=false,fbAuth=null,fbDb=null;const fbConfig={apiKey:'AIzaSyBCP-hDPmrAXryw04-KkI4wqI27-PizNdc',authDomain:'snowmates-845e1.firebaseapp.com',databaseURL:'https://snowmates-845e1-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'snowmates-845e1',storageBucket:'snowmates-845e1.firebasestorage.app',messagingSenderId:'440231616565',appId:'1:440231616565:web:ffba907929940c03df117c'};try{if(window.firebase){firebase.initializeApp(fbConfig);fbAuth=firebase.auth();fbDb=firebase.database();firebaseReady=true}}catch(error){console.error('Firebase did not initialize',error)}
   function roomState(){return{selected,chosenColor}}
@@ -227,7 +239,7 @@ header .right{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   toggle.onclick=()=>setNight(!document.body.classList.contains('night'));
   let night=true;try{const savedTheme=localStorage.getItem('snowmates-night');night=savedTheme===null||savedTheme==='1'}catch{}
   setNight(night);
-  render();applySnowman();if(!/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent))joinRoomFromLink();
+  render();applySnowman();if(!/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent))joinRoomFromLink();setMode('together');
   </script>
 <script>
 let meta={name:'',a:'',b:''};try{Object.assign(meta,JSON.parse(localStorage.getItem('snowmates-names'))||{})}catch{}
